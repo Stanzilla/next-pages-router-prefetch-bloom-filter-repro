@@ -4,6 +4,11 @@ Minimal reproduction for two related defects in the Pages Router client
 (`packages/next/src/shared/lib/router/router.ts`) of Next.js. Reproduced with
 `next@16.3.3`, `next@16.3.4` and `next@16.4.0-canary.13`.
 
+Upstream: issues [vercel/next.js#98180](https://github.com/vercel/next.js/issues/98180)
+and [vercel/next.js#98181](https://github.com/vercel/next.js/issues/98181),
+fixes [vercel/next.js#98182](https://github.com/vercel/next.js/pull/98182) and
+[vercel/next.js#98183](https://github.com/vercel/next.js/pull/98183).
+
 1. `Router.prefetch()` evaluates the client router Bloom filter (`_bfl`) against
    the **`as`** path but stores the resulting `{ __appRouter: true }` marker in
    `router.components` under the **`href`** pathname. When `href` and `as`
@@ -69,9 +74,16 @@ crashed). The `prefetch={false}` variant of the link behaves the same because
 `prefetch={false}` only disables the viewport prefetch, not the hover/touch
 prefetch.
 
-Expected: the tab switches, the page keeps rendering. Hovering the control
-link **Room 00000000-0000-4000-8000-000000000000** and clicking a tab shows
-the expected behaviour.
+Expected: a shallow client-side navigation. The URL changes to
+`/players/alice?tab=stats`, the page keeps rendering and `window.beforeNav`
+stays `1`. (The "Active tab" text comes from `getServerSideProps` and does not
+change on a shallow navigation, that is expected.) Hovering the control link
+**Room 00000000-0000-4000-8000-000000000000** and then clicking a tab shows
+this behaviour.
+
+Clicking the colliding room link itself is fine in both cases: the Bloom filter
+match makes the router hard-navigate to `/room/<id>/scoreboard`, which is a
+real pages route and renders.
 
 ### Full reload (static pages route)
 
