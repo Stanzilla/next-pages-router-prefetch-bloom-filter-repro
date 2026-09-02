@@ -6,8 +6,9 @@ Minimal reproduction for two related defects in the Pages Router client
 
 Upstream: issues [vercel/next.js#98180](https://github.com/vercel/next.js/issues/98180)
 and [vercel/next.js#98181](https://github.com/vercel/next.js/issues/98181),
-fixes [vercel/next.js#98182](https://github.com/vercel/next.js/pull/98182) and
-[vercel/next.js#98183](https://github.com/vercel/next.js/pull/98183).
+fixes [vercel/next.js#98182](https://github.com/vercel/next.js/pull/98182) (marker
+key) and [Stanzilla/next.js `fix/pages-shallow-app-router-marker`](https://github.com/Stanzilla/next.js/tree/fix/pages-shallow-app-router-marker)
+(shallow `getRouteInfo`).
 
 1. `Router.prefetch()` evaluates the client router Bloom filter (`_bfl`) against
    the **`as`** path but stores the resulting `{ __appRouter: true }` marker in
